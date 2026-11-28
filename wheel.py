@@ -78,7 +78,7 @@ def run_scan(args):
     # 2. Data Fetching
     source = YFinanceSource() 
     if args.source == "alpaca":
-        source = AlpacaSource(os.getenv("ALPACA_API_KEY", ""), os.getenv("ALPACA_SECRET_KEY", ""))
+        source = AlpacaSource(os.environ["APCA_API_KEY_ID"], os.environ["APCA_API_SECRET_KEY"])
     
     print("Fetching option chains...")
     df = fetch_all_puts(symbols, source, params['DTE_MIN'], params['DTE_MAX'])
